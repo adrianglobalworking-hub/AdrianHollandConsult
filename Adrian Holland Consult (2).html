@@ -1,0 +1,699 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Adrian Holland Consult</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style>
+/* Layout: intro cu condițiile pe stânga, formularul pe dreapta; pe telefon, una sub alta. */
+:root {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --ink: #0f1a33;
+  --muted: #55607a;
+  --line: #d6dce9;
+  --soft: #e7eefb;
+  --accent: #1f4fa8;
+  --accent-ink: #ffffff;
+  --red: #b3192b;
+  --flag-red: #ae1c28;
+  --flag-blue: #21468b;
+  --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1424;
+    --surface: #151e34;
+    --ink: #e8ecf7;
+    --muted: #9ba6c0;
+    --line: #27324d;
+    --soft: #1b2745;
+    --accent: #7ba3ff;
+    --accent-ink: #0a1226;
+    --red: #ff7b89;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1424;
+  --surface: #151e34;
+  --ink: #e8ecf7;
+  --muted: #9ba6c0;
+  --line: #27324d;
+  --soft: #1b2745;
+  --accent: #7ba3ff;
+  --accent-ink: #0a1226;
+  --red: #ff7b89;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+h1, h2, h3, h4, legend, .brand, summary { font-family: var(--font-display); }
+h1, h2, h3, h4 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+
+.stripe {
+  height: 6px;
+  background: linear-gradient(to bottom, var(--flag-red) 0 33.4%, var(--surface) 33.4% 66.6%, var(--flag-blue) 66.6% 100%);
+}
+.wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 56px;
+}
+.brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; padding-bottom: 28px; }
+
+.layout { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+}
+
+/* Intro */
+.intro { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.3rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; }
+.lead { font-size: 1.1rem; color: var(--muted); max-width: 34rem; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; }
+.steps li::before {
+  content: counter(step);
+  display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--soft); color: var(--accent);
+  font-family: var(--font-display); font-weight: 700;
+}
+.steps strong { display: block; font-family: var(--font-display); font-weight: 700; }
+.steps span { color: var(--muted); font-size: 0.95rem; }
+
+.acc { border-top: 1px solid var(--line); }
+.acc details { border-bottom: 1px solid var(--line); }
+.acc summary {
+  cursor: pointer; list-style: none;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  min-height: 52px; font-weight: 700;
+}
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--accent); }
+.acc details[open] summary::after { content: "\2212"; }
+.acc summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.acc .body { padding: 0 0 16px; color: var(--muted); font-size: 0.95rem; }
+.acc ul { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 7px; }
+.acc li strong { color: var(--ink); font-weight: 600; }
+.pay { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin: 0; }
+.pay dt { color: var(--ink); font-weight: 500; }
+.pay dd { margin: 0; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+.pay-note { margin-top: 10px; }
+
+.note { background: var(--soft); border-radius: 10px; padding: 14px 16px 14px 18px; font-size: 0.92rem; }
+.note ul { margin: 8px 0 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 6px; }
+.note strong { font-family: var(--font-display); }
+
+/* Form card */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: clamp(18px, 4vw, 32px); min-width: 0; }
+.card > div > h2, .result h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.sub { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+form { display: flex; flex-direction: column; gap: 30px; margin-top: 24px; }
+.group { display: flex; flex-direction: column; gap: 16px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.group > h3 { font-size: 1.02rem; font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.row { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+label, legend.lbl { font-weight: 600; font-size: 0.92rem; padding: 0; }
+.req { color: var(--red); }
+.hint { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+input[type="text"], input[type="tel"], input[type="email"], input[type="number"], select, textarea {
+  width: 100%; min-height: 46px; padding: 10px 12px;
+  font: inherit; font-size: 16px; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+}
+textarea { min-height: 96px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a.btn:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+[aria-invalid="true"] { border-color: var(--red) !important; }
+.err { color: var(--red); font-size: 0.85rem; font-weight: 500; }
+
+.person { display: flex; flex-direction: column; gap: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.person h4 { font-size: 0.98rem; font-weight: 700; }
+.person input, .person select { background: var(--surface); }
+
+.photos { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.slot { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.slot-n { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.slot strong { font-family: var(--font-display); }
+.slot p { color: var(--muted); font-size: 0.9rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.chips legend { width: 100%; margin-bottom: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--bg);
+  font-size: 0.93rem; font-weight: 500;
+}
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.boost { background: var(--soft); border-radius: 10px; padding: 12px 14px; font-size: 0.93rem; display: flex; flex-direction: column; gap: 10px; }
+.boost-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.count { font-weight: 600; color: var(--accent); font-size: 0.9rem; }
+
+.consent { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; }
+.consent input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--accent); }
+.consent label { font-weight: 400; font-size: 0.92rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 22px; font: inherit; font-weight: 700; font-family: var(--font-display);
+  border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  cursor: pointer; text-decoration: none; text-align: center;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.small { min-height: 40px; padding: 0 14px; font-size: 0.9rem; }
+.btn:hover { filter: brightness(1.06); }
+.submit { align-self: flex-start; width: 100%; }
+@media (min-width: 640px) { .submit { width: auto; } }
+
+/* Result */
+.result { display: flex; flex-direction: column; gap: 18px; }
+.result h2:focus { outline: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions .btn { flex: 1 1 200px; }
+textarea.out { min-height: 300px; font-size: 14px; line-height: 1.5; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.status { min-height: 1.4em; font-size: 0.92rem; color: var(--accent); font-weight: 600; }
+.warn { background: var(--soft); border-radius: 10px; padding: 12px 14px; font-size: 0.92rem; }
+.warn ol { margin: 8px 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.foot { margin-top: 28px; color: var(--muted); font-size: 0.85rem; max-width: 40rem; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="stripe" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="brand">Adrian Holland Consult</div>
+
+  <div class="layout">
+    <section class="intro">
+      <h1>Lucrează în Olanda. Spune-ne ce cauți.</h1>
+      <p class="lead">Completezi un formular de câteva minute. Aplicația ta se pregătește gata scrisă, iar tu o trimiți la noi cu un singur buton.</p>
+      <ol class="steps">
+        <li><div><strong>Completezi datele tale</strong><span>Nume, contact, documente, engleză și domeniile în care accepți să lucrezi.</span></div></li>
+        <li><div><strong>Trimiți aplicația și pozele</strong><span>Textul se trimite pe WhatsApp, gata scris. Apoi trimiți în același chat o poză în picioare și una cu actul.</span></div></li>
+        <li><div><strong>Te contactăm</strong><span>Discutăm ce loc de muncă se potrivește cu tine.</span></div></li>
+      </ol>
+
+      <div class="acc">
+        <details open>
+          <summary>Posturi disponibile</summary>
+          <div class="body">
+            <ul>
+              <li><strong>Fabrică de carne (pui, vlees):</strong> logistică, etichetare și ambalare. Mediu rece, 0–4 °C, 2 schimburi cu rotație săptămânală.</li>
+              <li><strong>Sere de legume:</strong> plantare și îngrijirea plantelor (roșii, ardei).</li>
+              <li><strong>Flori:</strong> sală de ambalare sau seră de flori.</li>
+              <li><strong>AGF:</strong> ambalarea fructelor și legumelor.</li>
+              <li><strong>Depozit:</strong> sortare, ambalare, scanare. Se cere engleză.</li>
+              <li><strong>Order picker:</strong> se cere engleză și experiență.</li>
+              <li><strong>Stivuitor (heftruck):</strong> se cere engleză, experiență și certificat de stivuitorist.</li>
+              <li><strong>Curățenie în căsuțe de vacanță.</strong></li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Salariu, cazare și transport</summary>
+          <div class="body">
+            <ul>
+              <li><strong>Salariu:</strong> 14,99–15,51 €/oră brut, plus 25% la orele suplimentare (unde se aplică).</li>
+              <li><strong>Program:</strong> 40 de ore pe săptămână. La unele posturi programul diferă.</li>
+              <li><strong>Plata:</strong> săptămânală.</li>
+              <li><strong>Cazare:</strong> 159–160 €/săptămână, cel mult 2 persoane în cameră.</li>
+              <li><strong>Asigurare:</strong> 39 €/săptămână.</li>
+              <li><strong>Transport la muncă și înapoi:</strong> asigurat.</li>
+              <li><strong>Bonus de 25 €</strong> pentru cei cu permis de conducere.</li>
+              <li><strong>Încălțăminte de protecție</strong> cu bombeu metalic: o ai tu sau o plătești 25 € în prima zi.</li>
+              <li><strong>Venit estimat</strong> după cazare, asigurare și taxe: aproximativ 400–460 € net pe săptămână, la 40 de ore.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Salariu în funcție de vârstă</summary>
+          <div class="body">
+            <dl class="pay">
+              <dt>21 de ani și peste</dt><dd>14,99 €/oră</dd>
+              <dt>20 de ani</dt><dd>11,99 €/oră</dd>
+              <dt>19 ani</dt><dd>8,99 €/oră</dd>
+              <dt>18 ani</dt><dd>7,50 €/oră</dd>
+            </dl>
+            <p class="pay-note">Tarife brute. Cu engleză bună se poate aplica tariful de 21+ și sub 21 de ani.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="note">
+        <strong>Bine de știut</strong>
+        <ul>
+          <li>Transportul până în Olanda nu este asigurat. Ajungi pe cont propriu.</li>
+          <li>La o aplicație se acceptă cel mult 2 persoane, de exemplu un cuplu. Nu angajăm grupuri.</li>
+          <li>Postul îl stabilesc coordonatorii din Olanda, în funcție de locurile libere. Compania nu se poate alege.</li>
+          <li>Nu scrie în formular numere de pașaport, CNP sau BSN. Pozele cu actele se trimit separat, după aplicare.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" id="card">
+      <div id="form-view">
+        <h2>Aplică acum</h2>
+        <p class="sub">Câmpurile marcate cu * sunt obligatorii.</p>
+
+        <form id="apply" novalidate>
+          <div class="group">
+            <h3>Despre tine</h3>
+            <div class="row two">
+              <div class="field">
+                <label for="name">Nume și prenume <span class="req">*</span></label>
+                <input type="text" id="name" autocomplete="name" aria-describedby="err-name">
+                <p class="err" id="err-name" role="alert" hidden></p>
+              </div>
+              <div class="field">
+                <label for="phone">Telefon (WhatsApp) <span class="req">*</span></label>
+                <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="+373 ... sau +40 ..." aria-describedby="err-phone">
+                <p class="err" id="err-phone" role="alert" hidden></p>
+              </div>
+            </div>
+            <div class="row two">
+              <div class="field">
+                <label for="city">Orașul și țara în care locuiești <span class="req">*</span></label>
+                <input type="text" id="city" autocomplete="address-level2" placeholder="Oraș, țară" aria-describedby="err-city">
+                <p class="err" id="err-city" role="alert" hidden></p>
+              </div>
+              <div class="field">
+                <label for="email">Email <span class="hint">(opțional)</span></label>
+                <input type="email" id="email" autocomplete="email" aria-describedby="err-email">
+                <p class="err" id="err-email" role="alert" hidden></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Datele tale pentru angajare</h3>
+            <div id="me-fields" class="group"></div>
+          </div>
+
+          <div class="group">
+            <h3>Pentru câte persoane cauți de muncă</h3>
+            <div class="field">
+              <label for="count">Număr de persoane</label>
+              <select id="count">
+                <option value="1">Doar pentru mine</option>
+                <option value="2">Pentru 2 persoane</option>
+              </select>
+              <p class="hint">Cel mult 2 persoane la o aplicație. Completează aceleași date pentru fiecare.</p>
+            </div>
+            <div id="extras" class="group"></div>
+          </div>
+
+          <div class="group">
+            <h3>Domenii în care accepți să lucrezi</h3>
+            <div class="boost">
+              <p><strong>Alege cât mai multe domenii.</strong> Cu cât bifezi mai multe, cu atât ai mai multe șanse să fii angajat. Postul final îl stabilesc coordonatorii, în funcție de locurile libere.</p>
+              <div class="boost-row">
+                <span class="count" id="dom-count" aria-live="polite">Ai ales 0 din 8 domenii.</span>
+                <button type="button" class="btn ghost small" id="pick-all">Bifează toate</button>
+              </div>
+            </div>
+            <fieldset class="chips" aria-describedby="err-domains">
+              <legend class="lbl">Domenii <span class="req">*</span></legend>
+              <label class="chip"><input type="checkbox" name="domain" value="Fabrică de carne (pui, vlees)"><span>Fabrică de carne</span></label>
+              <label class="chip"><input type="checkbox" name="domain" value="Sere de legume (roșii, ardei)"><span>Sere de legume</span></label>
+              <label class="chip"><input type="checkbox" name="domain" value="Flori (sală de ambalare sau seră)"><span>Flori</span></label>
+              <label class="chip"><input type="checkbox" name="domain" value="AGF (ambalare fructe și legume)"><span>AGF, fructe și legume</span></label>
+              <label class="chip"><input type="checkbox" name="domain" value="Depozit (sortare, scanare, ambalare)"><span>Depozit</span></label>
+              <label class="chip"><input type="checkbox" name="domain" value="Order picker"><span>Order picker</span></label>
+              <label class="chip"><input type="checkbox" name="domain" value="Stivuitor (heftruck)"><span>Stivuitor</span></label>
+              <label class="chip"><input type="checkbox" name="domain" value="Curățenie în căsuțe de vacanță"><span>Curățenie în căsuțe de vacanță</span></label>
+            </fieldset>
+            <p class="err" id="err-domains" role="alert" hidden></p>
+            <div class="row two">
+              <div class="field">
+                <label for="start">Când poți începe</label>
+                <select id="start">
+                  <option value="">Alege o variantă</option>
+                  <option>Imediat</option>
+                  <option>În 2 săptămâni</option>
+                  <option>În 1 lună</option>
+                  <option>Mai târziu de 1 lună</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Pozele necesare</h3>
+            <p class="hint">Pozele nu se încarcă pe această pagină. Le trimiți pe WhatsApp, în același chat, imediat după aplicație. Avem nevoie de ele pentru aprobare.</p>
+            <div class="photos">
+              <div class="slot">
+                <span class="slot-n">Poza 1</span>
+                <strong>Poză în picioare</strong>
+                <p>Toată silueta, clară, făcută recent, cu fața vizibilă.</p>
+              </div>
+              <div class="slot">
+                <span class="slot-n">Poza 2</span>
+                <strong>Pașaport valabil sau buletin</strong>
+                <p>Pagina cu datele și fotografia, ușor de citit, fără reflexe și fără degete peste text.</p>
+              </div>
+            </div>
+            <p class="hint" id="photos-each" hidden>Pentru 2 persoane, trimiți aceste poze pentru fiecare persoană.</p>
+            <div class="field">
+              <div class="consent">
+                <input type="checkbox" id="photos" aria-describedby="err-photos">
+                <label for="photos">Am pe telefon aceste poze și le trimit pe WhatsApp după aplicație. <span class="req">*</span></label>
+              </div>
+              <p class="err" id="err-photos" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Limbi și mesaj</h3>
+            <fieldset class="chips">
+              <legend class="lbl">Limbi pe care le vorbești</legend>
+              <label class="chip"><input type="checkbox" name="lang" value="Română"><span>Română</span></label>
+              <label class="chip"><input type="checkbox" name="lang" value="Rusă"><span>Rusă</span></label>
+              <label class="chip"><input type="checkbox" name="lang" value="Ucraineană"><span>Ucraineană</span></label>
+              <label class="chip"><input type="checkbox" name="lang" value="Engleză"><span>Engleză</span></label>
+              <label class="chip"><input type="checkbox" name="lang" value="Letonă"><span>Letonă</span></label>
+              <label class="chip"><input type="checkbox" name="lang" value="Altă limbă"><span>Altă limbă</span></label>
+            </fieldset>
+            <div class="field">
+              <label for="msg">Mesaj pentru noi <span class="hint">(opțional)</span></label>
+              <textarea id="msg" placeholder="Orice altceva ar trebui să știm: program dorit, întrebări."></textarea>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="consent">
+              <input type="checkbox" id="consent" aria-describedby="err-consent">
+              <label for="consent">Sunt de acord cu prelucrarea datelor cu caracter personal, inclusiv a pozelor pe care le voi trimite, pentru evaluarea aplicației și contactarea mea în legătură cu locuri de muncă în Olanda. Dacă aplic și pentru alte persoane, am acordul lor. <span class="req">*</span></label>
+            </div>
+            <p class="err" id="err-consent" role="alert" hidden></p>
+          </div>
+
+          <button type="submit" class="btn submit">Pregătește aplicația</button>
+        </form>
+      </div>
+
+      <div class="result" id="result" hidden>
+        <h2 id="result-title" tabindex="-1">Aplicația ta e gata</h2>
+        <p class="warn">Aplicația nu a fost trimisă încă. Apasă „Trimite pe WhatsApp” ca să ne-o trimiți.</p>
+        <div class="actions">
+          <a class="btn" id="btn-wa" href="#" target="_blank" rel="noopener" hidden>Trimite pe WhatsApp</a>
+          <a class="btn" id="btn-tg" href="#" target="_blank" rel="noopener" hidden>Copiază și deschide Telegram</a>
+          <button type="button" class="btn ghost" id="btn-copy">Copiază textul</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p id="email-line" hidden>Sau trimite textul pe email la <strong id="email-addr"></strong>.</p>
+        <p id="no-contact" class="warn" hidden>Datele de contact pentru primirea aplicațiilor nu sunt setate încă pe această pagină. Copiază textul și trimite-l persoanei care ți-a dat linkul.</p>
+        <div class="warn">
+          <strong>Pasul următor: pozele.</strong> După ce trimiți aplicația, trimite în același chat, pentru fiecare persoană:
+          <ol>
+            <li>o poză în picioare, clară, făcută recent;</li>
+            <li>o poză cu buletinul sau pașaportul.</li>
+          </ol>
+          Avem nevoie de ele pentru aprobare.
+        </div>
+        <div class="field">
+          <label for="app-text">Textul aplicației</label>
+          <textarea class="out" id="app-text" readonly></textarea>
+        </div>
+        <button type="button" class="btn ghost" id="btn-back" style="align-self:flex-start">Modifică datele</button>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot">Datele din formular nu sunt salvate pe această pagină. Ele ajung la noi doar când tu trimiți mesajul pe WhatsApp.</p>
+</div>
+
+<script>
+(function () {
+  // Datele de contact la care ajunge aplicația. WhatsApp: doar cifrele, cu prefix de țară, fără + (de ex. 31612345678).
+  // Telegram: numele de utilizator fără @. Email: adresa completă.
+  var CONTACT = { whatsapp: "37367132200", telegram: "", email: "" };
+
+  var MAX_PERSONS = 2;
+  var OPT = {
+    english: ["Deloc", "Puțin (A1-A2)", "Mediu (B1)", "Bun (B2 sau mai mult)"],
+    doc: ["Pașaport român", "Buletin românesc (carte de identitate)", "Pașaport al Republicii Moldova", "Alt pașaport UE", "Alt document (precizez în mesaj)", "Nu am încă un document valabil"],
+    bsn: ["Da", "Nu", "Nu știu ce este"]
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("apply"), formView = $("form-view"), result = $("result"), appText = $("app-text"), statusEl = $("status");
+
+  function val(id) { return $(id).value.trim(); }
+  function checkedAll(name) {
+    return Array.prototype.map.call(document.querySelectorAll('input[name="' + name + '"]:checked'), function (i) { return i.value; });
+  }
+
+  /* ---------- Câmpuri pe persoană ---------- */
+  function opts(list) {
+    return '<option value="">Alege o variantă</option>' + list.map(function (o) { return "<option>" + o + "</option>"; }).join("");
+  }
+  function field(id, label, control, required, hint) {
+    return '<div class="field"><label for="' + id + '">' + label + (required ? ' <span class="req">*</span>' : "") + "</label>" +
+      (hint ? '<p class="hint">' + hint + "</p>" : "") + control +
+      '<p class="err" id="err-' + id + '" role="alert" hidden></p></div>';
+  }
+  function input(id, type, extra) {
+    return '<input type="' + type + '" id="' + id + '" aria-describedby="err-' + id + '" ' + (extra || "") + ">";
+  }
+  function select(id, list) {
+    return '<select id="' + id + '" aria-describedby="err-' + id + '">' + opts(list) + "</select>";
+  }
+  function row(a, b) { return '<div class="row two">' + a + (b || "") + "</div>"; }
+
+  function personFields(p, withName) {
+    var age = field(p + "age", "Vârsta", input(p + "age", "number", 'inputmode="numeric" min="18" max="50"'), true, "Se acceptă între 18 și 50 de ani.");
+    var lic = field(p + "license", "Permis de conducere, ce categorie", input(p + "license", "text", 'placeholder="de ex. B, sau „nu am”"'), true);
+    var eng = field(p + "english", "Cât de bine știi engleza", select(p + "english", OPT.english), true);
+    var doc = field(p + "doc", "Ce tip de pașaport sau buletin ai", select(p + "doc", OPT.doc), true);
+    var bsn = field(p + "bsn", "Ai BSN", select(p + "bsn", OPT.bsn), true, "BSN este numărul de înregistrare olandez.");
+    var exp = field(p + "exp", "În ce domeniu ai experiență", input(p + "exp", "text", 'placeholder="de ex. depozit 2 ani, sau „fără experiență”"'), false);
+    if (withName) {
+      var nm = field(p + "name", "Nume și prenume", input(p + "name", "text", 'autocomplete="off"'), true);
+      return row(nm, age) + row(lic, eng) + row(doc, bsn) + exp;
+    }
+    return row(age, lic) + row(eng, doc) + row(bsn, exp);
+  }
+
+  $("me-fields").innerHTML = personFields("", false);
+
+  var extras = $("extras"), extraHTML = "";
+  for (var n = 2; n <= MAX_PERSONS; n++) {
+    extraHTML += '<div class="person" id="person-' + n + '" hidden><h4>Persoana ' + n + "</h4>" + personFields("p" + n + "-", true) + "</div>";
+  }
+  extras.innerHTML = extraHTML;
+
+  function personCount() { return Number($("count").value) || 1; }
+  function applyCount() {
+    var c = personCount();
+    for (var i = 2; i <= MAX_PERSONS; i++) { $("person-" + i).hidden = i > c; }
+    $("photos-each").hidden = c < 2;
+  }
+  $("count").addEventListener("change", applyCount);
+
+  /* ---------- Erori și validare ---------- */
+  function setErr(id, msg) {
+    var err = $("err-" + id), el = $(id);
+    if (msg) {
+      err.textContent = msg; err.hidden = false;
+      if (el) el.setAttribute("aria-invalid", "true");
+    } else {
+      err.textContent = ""; err.hidden = true;
+      if (el) el.removeAttribute("aria-invalid");
+    }
+  }
+
+  function personChecks(p, withName) {
+    var list = [
+      { id: p + "age", ok: function (v) { return Number(v) >= 18 && Number(v) <= 50; }, msg: "Se acceptă candidați între 18 și 50 de ani." },
+      { id: p + "license", ok: function (v) { return v.length >= 1; }, msg: "Scrie categoria permisului sau „nu am”." },
+      { id: p + "english", ok: function (v) { return v !== ""; }, msg: "Alege nivelul de engleză." },
+      { id: p + "doc", ok: function (v) { return v !== ""; }, msg: "Alege tipul documentului." },
+      { id: p + "bsn", ok: function (v) { return v !== ""; }, msg: "Alege o variantă." }
+    ];
+    if (withName) list.unshift({ id: p + "name", ok: function (v) { return v.length >= 3; }, msg: "Scrie numele și prenumele." });
+    return list;
+  }
+
+  var baseChecks = [
+    { id: "name", ok: function (v) { return v.length >= 3; }, msg: "Scrie numele și prenumele." },
+    { id: "phone", ok: function (v) { return v.replace(/\D/g, "").length >= 8; }, msg: "Scrie un număr de telefon valid, cu prefix (de exemplu +373 sau +40)." },
+    { id: "city", ok: function (v) { return v.length >= 2; }, msg: "Scrie orașul și țara în care locuiești." },
+    { id: "email", ok: function (v) { return !v || /^\S+@\S+\.\S+$/.test(v); }, msg: "Adresa de email nu pare completă." }
+  ];
+
+  function activeChecks() {
+    var list = baseChecks.concat(personChecks("", false));
+    for (var i = 2; i <= personCount(); i++) list = list.concat(personChecks("p" + i + "-", true));
+    return list;
+  }
+
+  var everyId = baseChecks.concat(personChecks("", false));
+  for (var k = 2; k <= MAX_PERSONS; k++) everyId = everyId.concat(personChecks("p" + k + "-", true));
+  everyId.forEach(function (c) {
+    $(c.id).addEventListener("input", function () { setErr(c.id, ""); });
+    $(c.id).addEventListener("change", function () { setErr(c.id, ""); });
+  });
+
+  /* ---------- Domenii ---------- */
+  var domBoxes = Array.prototype.slice.call(document.querySelectorAll('input[name="domain"]'));
+  function updateDomains() {
+    var c = domBoxes.filter(function (b) { return b.checked; }).length;
+    $("dom-count").textContent = "Ai ales " + c + " din " + domBoxes.length + " domenii.";
+    $("pick-all").textContent = c === domBoxes.length ? "Debifează toate" : "Bifează toate";
+    if (c > 0) setErr("domains", "");
+  }
+  domBoxes.forEach(function (b) { b.addEventListener("change", updateDomains); });
+  $("pick-all").addEventListener("click", function () {
+    var all = domBoxes.every(function (b) { return b.checked; });
+    domBoxes.forEach(function (b) { b.checked = !all; });
+    updateDomains();
+  });
+  $("consent").addEventListener("change", function () { setErr("consent", ""); });
+  $("photos").addEventListener("change", function () { setErr("photos", ""); });
+
+  function validate() {
+    var first = null;
+    activeChecks().forEach(function (c) {
+      var ok = c.ok(val(c.id));
+      setErr(c.id, ok ? "" : c.msg);
+      if (!ok && !first) first = $(c.id);
+    });
+    if (checkedAll("domain").length === 0) {
+      setErr("domains", "Alege cel puțin un domeniu.");
+      if (!first) first = domBoxes[0];
+    } else { setErr("domains", ""); }
+    if (!$("photos").checked) {
+      setErr("photos", "Bifează că ai pozele pregătite.");
+      if (!first) first = $("photos");
+    } else { setErr("photos", ""); }
+    if (!$("consent").checked) {
+      setErr("consent", "Bifează acordul ca să poți trimite aplicația.");
+      if (!first) first = $("consent");
+    } else { setErr("consent", ""); }
+    return first;
+  }
+
+  /* ---------- Textul aplicației ---------- */
+  function compose() {
+    var L = [], c = personCount();
+    function add(label, value) { if (value) L.push(label + ": " + value); }
+
+    L.push("Aplicație pentru un job în Olanda");
+    if (c > 1) add("Număr de persoane", String(c));
+    L.push("");
+    if (c === 1) add("Nume", val("name"));
+    add("Telefon / WhatsApp", val("phone"));
+    add("Email", val("email"));
+    add("Locuiesc în", val("city"));
+    add("Pot începe", val("start"));
+
+    for (var i = 1; i <= c; i++) {
+      var p = i === 1 ? "" : "p" + i + "-";
+      var nm = i === 1 ? val("name") : val(p + "name");
+      L.push("");
+      if (c > 1) L.push("Persoana " + i + (nm ? " – " + nm : ""));
+      add("Vârsta", val(p + "age"));
+      add("Permis de conducere", val(p + "license"));
+      add("Engleză", val(p + "english"));
+      add("Document", val(p + "doc"));
+      add("BSN", val(p + "bsn"));
+      add("Experiență", val(p + "exp"));
+    }
+
+    L.push("");
+    add("Accept să lucrez în", checkedAll("domain").join(", "));
+    add("Limbi", checkedAll("lang").join(", "));
+    if (val("msg")) add("Mesaj", val("msg"));
+    L.push("", c > 1 ? "Pozele (în picioare și cu actul) pentru fiecare persoană le trimit după acest mesaj." : "Pozele (în picioare și cu actul) le trimit după acest mesaj.");
+    return L.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+
+  function flash(text) { statusEl.textContent = text; }
+
+  function copyText() {
+    var p;
+    try { p = navigator.clipboard.writeText(appText.value); } catch (e) { p = Promise.reject(e); }
+    return p.then(function () { return true; }, function () {
+      appText.focus(); appText.select();
+      return false;
+    });
+  }
+
+  function showResult(text) {
+    appText.value = text;
+    statusEl.textContent = "";
+    var hasAny = false;
+
+    var wa = $("btn-wa");
+    if (CONTACT.whatsapp) {
+      wa.href = "https://wa.me/" + CONTACT.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(text);
+      wa.hidden = false; hasAny = true;
+    } else { wa.hidden = true; }
+
+    var tg = $("btn-tg");
+    if (CONTACT.telegram) {
+      tg.href = "https://t.me/" + CONTACT.telegram.replace(/^@/, "");
+      tg.hidden = false; hasAny = true;
+    } else { tg.hidden = true; }
+
+    if (CONTACT.email) {
+      $("email-addr").textContent = CONTACT.email;
+      $("email-line").hidden = false; hasAny = true;
+    } else { $("email-line").hidden = true; }
+
+    $("no-contact").hidden = hasAny;
+    formView.hidden = true;
+    result.hidden = false;
+    $("result-title").focus();
+    $("card").scrollIntoView({ block: "start" });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var first = validate();
+    if (first) { first.focus(); return; }
+    showResult(compose());
+  });
+
+  $("btn-copy").addEventListener("click", function () {
+    copyText().then(function (ok) {
+      flash(ok ? "Textul a fost copiat." : "Nu am putut copia automat. Textul este selectat, copiază-l manual.");
+    });
+  });
+  $("btn-tg").addEventListener("click", function () {
+    copyText().then(function (ok) {
+      flash(ok ? "Textul este copiat. Lipește-l în conversația de pe Telegram." : "Textul este selectat. Copiază-l și lipește-l în conversația de pe Telegram.");
+    });
+  });
+  $("btn-wa").addEventListener("click", function () {
+    flash("Se deschide WhatsApp cu textul gata scris. Apasă acolo pe Trimite.");
+  });
+  $("btn-back").addEventListener("click", function () {
+    result.hidden = true;
+    formView.hidden = false;
+    $("card").scrollIntoView({ block: "start" });
+  });
+
+  applyCount();
+  updateDomains();
+})();
+</script>
+
+</body></html>
